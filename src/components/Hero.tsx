@@ -1,10 +1,15 @@
 import { motion } from "framer-motion";
+import HeroVideo from "./HeroVideo";
 import HeroVisual from "./HeroVisual";
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden px-6 pt-36 pb-20 lg:px-10 lg:pt-44 lg:pb-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      {/* Cinematic looping video background. Drop hero.mp4 in /public/videos/.
+          Until the file exists, this gracefully falls back to the obsidian background
+          and the SVG HeroVisual on the right side stays visible. */}
+      <HeroVideo />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
